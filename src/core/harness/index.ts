@@ -46,3 +46,25 @@ export type {
   PIHarnessResult,
   PIHarness,
 } from "./pi.harness";
+
+export type {
+  ProductHarnessStep,
+  ProductHarnessInput,
+  ProductHarnessResult,
+  ProductHarness,
+} from "./product.harness";
+
+export type {
+  QuoteHarnessStep,
+  QuoteHarnessInput,
+  QuoteHarnessResult,
+  QuoteHarness,
+} from "./quote.harness";
+
+export type {
+  UploadHarnessStep,
+  UploadHarnessParseTarget,
+  UploadHarnessInput,
+  UploadHarnessResult,
+  UploadHarness,
+} from "./upload.harness";

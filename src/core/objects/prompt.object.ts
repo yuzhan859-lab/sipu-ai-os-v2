@@ -34,6 +34,9 @@ export type PromptTargetAgent =
   | "PROCUREMENT_AGENT"
   | "PI_AGENT"
   | "KNOWLEDGE_AGENT"
+  | "SUPPLIER_AGENT"
+  | "QUOTE_AGENT"
+  | "UPLOAD_AGENT"
   | "OTHER";
 
 export interface PromptVariable {

@@ -23,6 +23,9 @@ export type AgentName =
   | "CONTENT_AGENT"
   | "KNOWLEDGE_AGENT"
   | "ASSET_AGENT"
+  | "SUPPLIER_AGENT"
+  | "QUOTE_AGENT"
+  | "UPLOAD_AGENT"
   | "OTHER";
 
 export type AgentTaskStatus =

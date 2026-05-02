@@ -173,3 +173,71 @@ Objects (数据结构)
 ### 采购模块 (Procurement / Purchasing / useProcurementDraft)
 - 采购流程 → **ProcurementHarness** + **ProcurementAgent**
 - 采购算价 → **ProcurementEngine**
+
+---
+
+## V2 第二阶段：承接 V1 核心业务功能
+
+本阶段在 Phase 1 五层架构基础上，补充 V1 四大核心业务模块的迁移映射。
+
+### 智能报价
+
+V1 报价功能分散在 `Quoting.tsx`、`ai-chat/index.ts`、`quotes` 表、五级产品搜索、`create_quote` 数据库函数中。
+
+| V1 模块 | V2 目标 |
+|---------|---------|
+| `Quoting.tsx` — 报价页面 | **QuoteEngine** + **QuoteHarness** |
+| `ai-chat/index.ts` — AI 报价聊天 | **QuoteAgent** + **SalesAgent** |
+| `quotes` 表 | **QuoteObject** |
+| 五级产品搜索 | **ProductAgent** 匹配 |
+| `create_quote` 函数 | **QuoteEngine** 报价计算 |
+
+**流程：QuoteHarness** 编排 > **QuoteAgent** 组合报价 > **QuoteEngine** 计算金额
+
+### 供应商管理
+
+V1 供应商功能包含 `Suppliers.tsx`、`SupplierEditDialog.tsx`、`suppliers` 表。
+
+| V1 模块 | V2 目标 |
+|---------|---------|
+| `Suppliers.tsx` — 供应商列表 | **SupplierEngine** |
+| `SupplierEditDialog.tsx` — 供应商编辑 | **SupplierEngine** |
+| `suppliers` 表 | **SupplierObject** |
+| 供应商匹配逻辑 | **SupplierAgent** + **SupplierEngine** |
+
+**流程：SupplierObject** 定义数据结构 > **SupplierEngine** 搜索匹配 > **SupplierAgent** AI 辅助判断
+
+### 产品管理
+
+V1 产品管理包含 `Products.tsx`、`ProductEditDialog.tsx`、`ProductImage.tsx`、`products` 表。
+
+| V1 模块 | V2 目标 |
+|---------|---------|
+| `Products.tsx` — 产品列表 | **ProductEngine** |
+| `ProductEditDialog.tsx` — 产品编辑 | **ProductEngine** |
+| `ProductImage.tsx` — 产品图片 | **ProductEngine** + **AssetObject** |
+| `products` 表 | **ProductObject** |
+
+**流程：ProductObject** 定义产品结构 > **ProductEngine** 处理入库 > **ProductHarness** 编排完整流程
+
+### 数据上传
+
+V1 数据上传功能包含 `DataUpload.tsx`、`parse-upload/index.ts`、`file_uploads` 表。
+
+| V1 模块 | V2 目标 |
+|---------|---------|
+| `DataUpload.tsx` — 上传页面 | **UploadEngine** |
+| `parse-upload/index.ts` — 解析逻辑 | **UploadEngine** + **UploadAgent** |
+| `file_uploads` 表 | **UploadObject** |
+| Excel/CSV 产品上传 | **UploadEngine** 解析 > **ProductEngine** 入库 |
+
+**流程：UploadHarness** 编排 > **UploadAgent** 解析识别 > **UploadEngine** 格式处理 > **ProductEngine** 产品入库
+
+### 新增组件总览
+
+| 层 | 新增 |
+|---|------|
+| Objects | `SupplierObject`、`QuoteObject`、`UploadObject` |
+| Agents | `SupplierAgent`、`QuoteAgent`、`UploadAgent` |
+| Engines | `ProductEngine`、`SupplierEngine`、`QuoteEngine`、`UploadEngine` |
+| Harness | `ProductHarness`、`QuoteHarness`、`UploadHarness` |

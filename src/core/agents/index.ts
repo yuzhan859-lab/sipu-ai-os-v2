@@ -73,3 +73,29 @@ export type {
   AssetAgentInput,
   AssetAgentOutput,
 } from "./asset-agent";
+
+export { runSupplierAgent } from "./supplier-agent";
+export type {
+  SupplierAgentPayload,
+  SupplierMatchResult,
+  SupplierAgentResult,
+  SupplierAgentInput,
+  SupplierAgentOutput,
+} from "./supplier-agent";
+
+export { runQuoteAgent } from "./quote-agent";
+export type {
+  QuoteAgentPayload,
+  QuoteAgentResult,
+  QuoteAgentInput,
+  QuoteAgentOutput,
+} from "./quote-agent";
+
+export { runUploadAgent } from "./upload-agent";
+export type {
+  UploadAgentPayload,
+  ParsedProductRow,
+  UploadAgentResult,
+  UploadAgentInput,
+  UploadAgentOutput,
+} from "./upload-agent";

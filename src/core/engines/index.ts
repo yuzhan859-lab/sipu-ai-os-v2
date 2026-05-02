@@ -46,3 +46,44 @@ export type {
   KnowledgeEngineInput,
   KnowledgeEngineOutput,
 } from "./knowledge-engine";
+
+export {
+  validateAndConvertProducts,
+  generateSkus,
+} from "./product-engine";
+export type {
+  ProductEngineInput,
+  ProductValidationError,
+  ProductEngineOutput,
+} from "./product-engine";
+
+export {
+  searchSuppliers,
+  calculateSupplierScore,
+} from "./supplier-engine";
+export type {
+  SupplierEngineInput,
+  SupplierScoredResult,
+  SupplierEngineOutput,
+} from "./supplier-engine";
+
+export {
+  generateQuoteNumber,
+  runQuoteEngine,
+  calculateQuoteTotal,
+} from "./quote-engine";
+export type {
+  QuoteEngineInput,
+  QuoteEngineOutput,
+} from "./quote-engine";
+
+export {
+  detectFileType,
+  parseSpreadsheet,
+  validateFileFormat,
+} from "./upload-engine";
+export type {
+  UploadEngineInput,
+  UploadEngineRow,
+  UploadEngineOutput,
+} from "./upload-engine";
